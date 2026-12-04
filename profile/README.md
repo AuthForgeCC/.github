@@ -15,7 +15,7 @@
 
 </div>
 
-## Welcome 👋
+## Welcome
 
 [AuthForge](https://authforge.cc) is a licensing API for desktop software. You create an app, issue license keys, and add an SDK to your program. The SDK checks the customer's key, binds it to their machine, and verifies that every answer really came from AuthForge.
 
@@ -408,8 +408,6 @@ Integrate AuthForge licensing into this project.
 
 </details>
 
-[Developing with AI](https://docs.authforge.cc/guides/ai-development) has the full walkthrough.
-
 ### Running your account
 
 The [command line](#the-command-line) was built for scripts, so an agent with a shell can use it as it is: issue a test key, find out why a customer's key is refused, read the authentication log.
@@ -436,6 +434,8 @@ You can manage my AuthForge account with the `authforge` command line.
 
 > [!CAUTION]
 > `authforge apps create` prints the new app's secret, once. If an agent runs it, the secret is in the agent's transcript. Create apps yourself, or rotate the secret in the dashboard afterwards.
+
+[Developing with AI](https://docs.authforge.cc/guides/ai-development) in the docs covers both in full.
 
 ## Help and community
 
