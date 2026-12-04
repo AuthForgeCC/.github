@@ -382,6 +382,10 @@ Every command takes `--json`, and output that is piped is plain text, so it fits
 
 ## Building with an AI agent?
 
+There are two jobs here, and an agent can do both.
+
+### Adding licensing to your code
+
 The docs are published in forms an agent can read whole:
 
 - [`llms-full.txt`](https://docs.authforge.cc/llms-full.txt): the entire documentation in one file. [`llms.txt`](https://docs.authforge.cc/llms.txt) is the short index.
@@ -389,7 +393,7 @@ The docs are published in forms an agent can read whole:
 - An `AGENTS.md` in the root of every SDK repository.
 
 <details>
-<summary><b>A prompt to paste into your agent</b></summary>
+<summary><b>A prompt for adding licensing to a project</b></summary>
 
 ```text
 Integrate AuthForge licensing into this project.
@@ -405,6 +409,33 @@ Integrate AuthForge licensing into this project.
 </details>
 
 [Developing with AI](https://docs.authforge.cc/guides/ai-development) has the full walkthrough.
+
+### Running your account
+
+The [command line](#the-command-line) was built for scripts, so an agent with a shell can use it as it is: issue a test key, find out why a customer's key is refused, read the authentication log.
+
+- **It never waits for an answer.** Every command takes `--json`, a failure is an exit code and a JSON error, and without a terminal anything destructive fails unless it is given `--yes`.
+- **It explains itself.** `authforge <command> --help` lists every flag, the scope the command needs, and examples.
+- **You decide what the agent may do.** `authforge login --scopes read` asks for a key that can only look. You approve it in your browser, where you see its scopes and choose whether it lives 7, 30 or 90 days. Add one scope at a time when it needs more, for example `--scopes +write:licenses`.
+
+<details>
+<summary><b>A prompt for managing an account</b></summary>
+
+```text
+You can manage my AuthForge account with the `authforge` command line.
+
+1. Run `authforge whoami --json` first. If I am not signed in, run `authforge login --scopes read` and wait: I approve the code in my browser.
+2. Learn each command from `authforge --help` and `authforge <command> --help` before you use it. Do not guess flags.
+3. Pass --json to every command and read the exit code: 3 means the key is missing, expired or lacks a scope; 5 means rate limited; 6 means out of credits.
+4. If a command fails for a missing scope, tell me which one and why you need it. Do not sign in again with more scopes unless I say so.
+5. Ask me before anything that revokes, deletes or pauses, and before passing --yes.
+6. Do not create apps: a new app's secret is printed once, and I want to store it myself.
+```
+
+</details>
+
+> [!CAUTION]
+> `authforge apps create` prints the new app's secret, once. If an agent runs it, the secret is in the agent's transcript. Create apps yourself, or rotate the secret in the dashboard afterwards.
 
 ## Help and community
 
