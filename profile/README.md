@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-  <img src="./assets/hero-dark.svg" width="100%" alt="AuthForge: licensing API for desktop software. License keys, hardware locks and signed responses for the software you ship. An app asks for a license key, AuthForge checks it, binds it to the machine and answers with a signed session.">
+  <img src="./assets/hero-dark.svg" width="100%" alt="AuthForge: licensing API for desktop software. Keys that survive your store, revoked on a refund or a chargeback. An app asks for a license key, AuthForge checks it, binds it to the machine and answers with a signed session.">
 </picture>
 
 <a href="https://app.authforge.cc/auth?signup=1"><img src="./assets/button-start.svg" height="40" alt="Start building"></a>
@@ -17,7 +17,7 @@
 
 ## Welcome
 
-[AuthForge](https://authforge.cc) is a licensing API for desktop software. You create an app, issue license keys, and add an SDK to your program. The SDK checks the customer's key, binds it to their machine, and verifies that every answer really came from AuthForge.
+[AuthForge](https://authforge.cc) is software licensing for desktop apps. Your license keys live in AuthForge, not in your payment provider, so they stay yours when you change stores; import the ones you already sold. Connect Stripe and a full refund or a chargeback revokes the license it paid for. Add an SDK to your program and it checks the customer's key, binds it to their machine, and verifies that every answer really came from AuthForge.
 
 This organization is the open-source side of it: **six SDKs** and **a command line**, all MIT-licensed. The service itself (the dashboard, the API and the customer portal) lives at [authforge.cc](https://authforge.cc).
 
@@ -354,11 +354,11 @@ Apps, licenses and devices are unlimited. You pay per validation, in credits, ne
 | Keep the keys I already sold somewhere else | [Import existing license keys](https://docs.authforge.cc/guides/import-licenses) · [Migrate from Lemon Squeezy](https://docs.authforge.cc/guides/migrate-from-lemon-squeezy) |
 | Sell subscriptions | [Subscription lifecycle](https://docs.authforge.cc/guides/subscriptions) |
 | Unlock features by plan | [Tiered licensing](https://docs.authforge.cc/guides/tiered-licensing) · [Feature flags](https://docs.authforge.cc/guides/feature-flags) |
-| License a Discord or Telegram bot per user, not per machine | [Discord bot](https://docs.authforge.cc/guides/discord-bot) · [Telegram bot](https://docs.authforge.cc/guides/telegram-bot) · [HWID override](https://docs.authforge.cc/guides/hwid-override) |
 | Sell to machines that never go online | [Sell offline apps](https://docs.authforge.cc/guides/sell-offline-apps) · [Activation requests](https://docs.authforge.cc/guides/activation-requests) |
 | Create and revoke keys from my own backend | [Developer API](https://docs.authforge.cc/api/overview) · [Build your own integration](https://docs.authforge.cc/guides/custom-integration) |
 | Make the license prompt pleasant | [UX patterns](https://docs.authforge.cc/best-practices/ux-patterns) · [SDK best practices](https://docs.authforge.cc/sdk/best-practices) |
 | Keep my credit use low | [Managing credits](https://docs.authforge.cc/best-practices/credit-management) |
+| License a Discord or Telegram bot per user, not per machine | [Discord bot](https://docs.authforge.cc/guides/discord-bot) · [Telegram bot](https://docs.authforge.cc/guides/telegram-bot) · [HWID override](https://docs.authforge.cc/guides/hwid-override) |
 
 ## The command line
 

@@ -167,7 +167,7 @@ function hero(theme) {
     mono(56 + 2 * 8.1, 70, "licensing API for desktop software", { size: 13.5, fill: t.green }) +
     `<g transform="translate(56 94) scale(${mark / 1080})"><path fill="${t.shield}" fill-rule="evenodd" d="${SHIELD}"/></g>` +
     `<text x="${56 + mark + 12}" y="142" font-family="${SANS}" font-size="48" font-weight="700" letter-spacing="0.5" fill="${t.text}">AuthForge</text>` +
-    `<text font-family="${SANS}" font-size="18.5" fill="${t.sub}"><tspan x="56" y="196">License keys, hardware locks and signed</tspan><tspan x="56" y="222">responses for the software you ship.</tspan></text>` +
+    `<text font-family="${SANS}" font-size="18.5" fill="${t.sub}"><tspan x="56" y="196">Keys that survive your store, revoked</tspan><tspan x="56" y="222">on a refund or a chargeback.</tspan></text>` +
     `<rect x="56.5" y="252.5" width="300" height="42" rx="8" fill="${t.paper}" stroke="${t.border}"/>` +
     mono(74, 278.5, "$", { size: 13.5, fill: t.muted });
   const slot = LOOP / INSTALLS.length;
@@ -227,7 +227,7 @@ function hero(theme) {
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-labelledby="title desc">` +
     `<title id="title">AuthForge: licensing API for desktop software</title>` +
-    `<desc id="desc">License keys, hardware locks and signed responses for the software you ship. An app asks for a license key, AuthForge checks it, binds it to the machine and returns a signed session.</desc>` +
+    `<desc id="desc">Keys that survive your store, revoked on a refund or a chargeback. An app asks for a license key, AuthForge checks it, binds it to the machine and returns a signed session.</desc>` +
     `<style>.an{transform-box:fill-box}${css.join("")}@media (prefers-reduced-motion:reduce){.an{animation:none!important}}</style>` +
     `<defs>` +
     `<clipPath id="card"><rect width="${width}" height="${height}" rx="16"/></clipPath>` +
