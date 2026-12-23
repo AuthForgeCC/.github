@@ -294,7 +294,7 @@ sequenceDiagram
 <tr>
 <td width="50%" valign="top">
 <b><a href="https://docs.authforge.cc/api/licenses">License keys</a></b><br>
-Generate them one at a time or in bulk, set an expiry or make them lifetime, revoke them, or import the keys you already sold so customers keep theirs.
+Generate them one at a time or in bulk, set an expiry or make them lifetime, revoke them, or <a href="https://docs.authforge.cc/guides/import-licenses">import the keys you already sold</a> so customers keep theirs.
 </td>
 <td width="50%" valign="top">
 <b><a href="https://docs.authforge.cc/features/hwid-locking">Hardware locking</a></b><br>
@@ -303,7 +303,7 @@ Each key is bound to the machines it was activated on. You choose how many devic
 </tr>
 <tr>
 <td valign="top">
-<b><a href="https://docs.authforge.cc/features/low-latency-validation">Signed answers</a></b><br>
+<b><a href="https://docs.authforge.cc/best-practices/security">Signed answers</a></b><br>
 Every response is signed with a key that belongs to your app alone, and carries the nonce your app sent. A fake server or a replayed answer is rejected.
 </td>
 <td valign="top">
@@ -349,12 +349,13 @@ Apps, licenses and devices are unlimited. You pay per validation, in credits, ne
 
 | I want to… | Start here |
 | :-- | :-- |
-| Sell keys through Stripe and have them emailed to buyers | [Commerce](https://docs.authforge.cc/features/commerce) |
+| Sell keys through Stripe and have them emailed to buyers | [Set up Stripe](https://docs.authforge.cc/features/commerce/stripe) · [Purchase email](https://docs.authforge.cc/features/commerce/purchase-email) |
 | Run my own Stripe webhook instead | [Custom Stripe webhooks](https://docs.authforge.cc/guides/stripe) |
 | Keep the keys I already sold somewhere else | [Import existing license keys](https://docs.authforge.cc/guides/import-licenses) · [Migrate from Lemon Squeezy](https://docs.authforge.cc/guides/migrate-from-lemon-squeezy) |
 | Sell subscriptions | [Subscription lifecycle](https://docs.authforge.cc/guides/subscriptions) |
 | Unlock features by plan | [Tiered licensing](https://docs.authforge.cc/guides/tiered-licensing) · [Feature flags](https://docs.authforge.cc/guides/feature-flags) |
-| Sell to machines that never go online | [Sell offline apps](https://docs.authforge.cc/guides/sell-offline-apps) · [Activation requests](https://docs.authforge.cc/guides/activation-requests) |
+| Sell an app that runs offline after one activation | [Sell offline apps](https://docs.authforge.cc/guides/sell-offline-apps) · [Self-serve activation](https://docs.authforge.cc/features/self-serve-activation) |
+| Sell to machines that never go online | [Offline license files](https://docs.authforge.cc/features/offline-license-files) · [Activation requests](https://docs.authforge.cc/guides/activation-requests) |
 | Create and revoke keys from my own backend | [Developer API](https://docs.authforge.cc/api/overview) · [Build your own integration](https://docs.authforge.cc/guides/custom-integration) |
 | Make the license prompt pleasant | [UX patterns](https://docs.authforge.cc/best-practices/ux-patterns) · [SDK best practices](https://docs.authforge.cc/sdk/best-practices) |
 | Keep my credit use low | [Managing credits](https://docs.authforge.cc/best-practices/credit-management) |
