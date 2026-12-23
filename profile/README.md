@@ -40,7 +40,7 @@ New here? Start with the SDK for your language, or [run one request against the 
 ## Quick start
 
 1. **[Create an account](https://app.authforge.cc/auth?signup=1).** It comes with 1,000 free credits and asks for no card.
-2. **Create an app** in the dashboard. You get an App ID, an App Secret and a Public Key.
+2. **Create an app** in the dashboard. Your program needs the App ID and the Public Key, and neither is a secret. The App Secret in the same dialog is for a server of your own.
 3. **Install the SDK** for your language from the table above.
 4. **Ask for a key and call `login`:**
 
@@ -52,18 +52,21 @@ from authforge import AuthForgeClient
 
 client = AuthForgeClient(
     app_id="YOUR_APP_ID",
-    app_secret="YOUR_APP_SECRET",
+    app_secret=None,  # or your app secret, if your app requires it
     public_key="YOUR_PUBLIC_KEY",
 )
 
 license_key = input("Enter license key: ")
 
 if client.login(license_key):
-    print("Authenticated! Running app...")
+    print("License OK")
     # Your app logic here; the signed session covers the grace period
 else:
-    print("Invalid license key.")
-    exit(1)
+    failure = client.get_last_failure()
+    code = failure["code"] if failure else "unknown"
+    detail = str(failure["error"]) if failure and failure["error"] else code
+    message = f"License check failed: {code}. What each code means: https://docs.authforge.cc/api/errors"
+    raise SystemExit(message if detail == code else f"{message}\n{detail}")
 ```
 
 </details>
@@ -77,7 +80,6 @@ import * as readline from 'node:readline/promises';
 
 const client = new AuthForgeClient({
     appId: 'YOUR_APP_ID',
-    appSecret: 'YOUR_APP_SECRET',
     publicKey: 'YOUR_PUBLIC_KEY',
 });
 
@@ -86,10 +88,13 @@ const key = await rl.question('Enter license key: ');
 rl.close();
 
 if (await client.login(key)) {
-    console.log('Authenticated! Running app...');
+    console.log('License OK');
     // Your app logic here; the signed session covers the grace period
 } else {
-    console.error('Invalid license key.');
+    const failure = client.getLastFailure();
+    console.error(`License check failed: ${failure?.code ?? 'unknown'}. What each code means: https://docs.authforge.cc/api/errors`);
+    const detail = failure?.error?.message;
+    if (detail && detail !== failure.code) console.error(detail);
     process.exit(1);
 }
 ```
@@ -104,7 +109,7 @@ using AuthForge;
 
 var client = new AuthForgeClient(
     appId: "YOUR_APP_ID",
-    appSecret: "YOUR_APP_SECRET",
+    appSecret: null, // or your app secret, if your app requires it
     publicKey: "YOUR_PUBLIC_KEY"
 );
 
@@ -113,12 +118,15 @@ var key = Console.ReadLine() ?? "";
 
 if (client.Login(key))
 {
-    Console.WriteLine("Authenticated! Running app...");
+    Console.WriteLine("License OK");
     // Your app logic here; the signed session covers the grace period
 }
 else
 {
-    Console.WriteLine("Invalid license key.");
+    var failure = client.LastFailure;
+    Console.Error.WriteLine($"License check failed: {failure?.Code ?? "unknown"}. What each code means: https://docs.authforge.cc/api/errors");
+    var detail = failure?.Exception?.Message;
+    if (!string.IsNullOrEmpty(detail) && detail != failure?.Code) Console.Error.WriteLine(detail);
     Environment.Exit(1);
 }
 ```
@@ -130,27 +138,31 @@ else
 
 ```rust
 use authforge::{AuthForgeClient, AuthForgeConfig};
+use std::io::Write;
 
 fn main() {
     let client = AuthForgeClient::new(AuthForgeConfig {
         app_id: "YOUR_APP_ID".into(),
-        app_secret: "YOUR_APP_SECRET".into(),
         public_key: "YOUR_PUBLIC_KEY".into(),
         ..Default::default()
     });
 
     print!("Enter license key: ");
+    std::io::stdout().flush().unwrap();
     let mut key = String::new();
     std::io::stdin().read_line(&mut key).unwrap();
     let key = key.trim();
 
     match client.login(key) {
         Ok(_) => {
-            println!("Authenticated! Running app...");
+            println!("License OK");
             // Your app logic here; the signed session covers the grace period
         }
-        Err(e) => {
-            eprintln!("Login failed: {}", e);
+        Err(err) => {
+            eprintln!("License check failed: {}. What each code means: https://docs.authforge.cc/api/errors", err.code());
+            if err.to_string() != err.code() {
+                eprintln!("{err}");
+            }
             std::process::exit(1);
         }
     }
@@ -177,7 +189,6 @@ import (
 func main() {
     client, err := authforge.New(authforge.Config{
         AppID:     "YOUR_APP_ID",
-        AppSecret: "YOUR_APP_SECRET",
         PublicKey: "YOUR_PUBLIC_KEY",
     })
     if err != nil {
@@ -191,11 +202,12 @@ func main() {
     key = strings.TrimSpace(key)
 
     if _, err := client.Login(key); err != nil {
-        fmt.Fprintf(os.Stderr, "Login failed: %v\n", err)
+        fmt.Fprintf(os.Stderr, "License check failed: %s. What each code means: https://docs.authforge.cc/api/errors\n", authforge.ErrorCode(err))
+        fmt.Fprintln(os.Stderr, err)
         os.Exit(1)
     }
 
-    fmt.Println("Authenticated! Running app...")
+    fmt.Println("License OK")
     // Your app logic here; the signed session covers the grace period
 }
 ```
@@ -213,7 +225,7 @@ func main() {
 int main() {
     authforge::AuthForgeClient client(
         "YOUR_APP_ID",
-        "YOUR_APP_SECRET",
+        "",  // or your app secret, if your app requires it
         "YOUR_PUBLIC_KEY"
     );
 
@@ -222,10 +234,15 @@ int main() {
     std::getline(std::cin, key);
 
     if (client.Login(key)) {
-        std::cout << "Authenticated! Running app..." << std::endl;
+        std::cout << "License OK" << std::endl;
         // Your app logic here; the signed session covers the grace period
     } else {
-        std::cout << "Invalid license key." << std::endl;
+        const auto failure = client.GetLastFailure();
+        std::cerr << "License check failed: " << (failure ? failure->code : std::string("unknown"))
+                  << ". What each code means: https://docs.authforge.cc/api/errors" << std::endl;
+        if (failure && !failure->message.empty() && failure->message != failure->code) {
+            std::cerr << failure->message << std::endl;
+        }
         return 1;
     }
 
@@ -304,7 +321,7 @@ Each key is bound to the machines it was activated on. You choose how many devic
 <tr>
 <td valign="top">
 <b><a href="https://docs.authforge.cc/best-practices/security">Signed answers</a></b><br>
-Every response is signed with a key that belongs to your app alone, and carries the nonce your app sent. A fake server or a replayed answer is rejected.
+Every answer that lets your app run is signed with a key that belongs to your app alone, and carries the nonce your app sent. A fake server or a replayed answer is rejected.
 </td>
 <td valign="top">
 <b><a href="https://docs.authforge.cc/features/offline-license-files">Offline license files</a></b><br>
